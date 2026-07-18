@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "correlativas-historia",
+      "name": "Correlativas",
+      "projectPath": "C:\\Users\\alanm\\Desktop\\StudioProjects\\Correlativas",
+      "packageName": "ar.maillet.correlativas_historia",
+      "track": "production",
+      "releaseStatus": "completed",
+      "releaseLanguage": "es-419",
+      "flutterExecutable": "flutter",
+      "flavor": "",
+      "dartDefines": [],
+      "extraBuildArgs": [],
+      "aabRelativePath": "build\\app\\outputs\\bundle\\release\\app-release.aab",
+      "noTreeShakeIcons": true,
+      "updatePubspecAfterBuild": true,
+      "defaultReleaseNotes": "Actualización automática."
+    }
+  ]
+}

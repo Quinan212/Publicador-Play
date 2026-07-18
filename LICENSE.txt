@@ -1,0 +1,3 @@
+Uso privado de Alan Maillet.
+
+Este paquete se entrega para uso personal y modificación interna. Las dependencias de terceros conservan sus licencias respectivas, disponibles en sus repositorios y paquetes oficiales.

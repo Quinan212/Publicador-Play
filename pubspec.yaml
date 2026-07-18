@@ -1,0 +1,25 @@
+name: maillet_play_publisher
+description: Publicador local de proyectos Flutter en Google Play Console para Windows.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: ^11.0.2
+  flutter_secure_storage: ^10.3.1
+  googleapis_auth: ^2.3.3
+  http: ^1.6.0
+  path: ^1.9.1
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
