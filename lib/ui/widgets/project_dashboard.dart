@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/app_theme.dart';
 import '../../controllers/app_controller.dart';
 import '../../models/project_profile.dart';
 
@@ -71,7 +72,7 @@ class ProjectDashboard extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.tertiaryContainer,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(4),
               ),
               child: Row(
                 children: <Widget>[
@@ -98,7 +99,7 @@ class ProjectDashboard extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.errorContainer,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(4),
               ),
               child: SelectableText(controller.lastError!),
             ),
@@ -291,13 +292,24 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fgColor = positive ? AppPalette.blue : AppPalette.red;
+    final bgColor = fgColor.withValues(alpha: 0.12);
+
     return ActionChip(
-      avatar: Icon(icon, size: 18),
-      label: Text(text),
+      avatar: Icon(icon, size: 18, color: fgColor),
+      label: Text(
+        text,
+        style: TextStyle(
+          color: fgColor,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       onPressed: onTap,
-      backgroundColor: positive
-          ? Theme.of(context).colorScheme.primaryContainer
-          : Theme.of(context).colorScheme.errorContainer,
+      backgroundColor: bgColor,
+      side: BorderSide(color: fgColor.withValues(alpha: 0.24)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
     );
   }
 }

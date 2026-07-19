@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/app_controller.dart';
+import '../../core/app_theme.dart';
 
 class LogPanel extends StatefulWidget {
   const LogPanel({
@@ -64,7 +65,7 @@ class _LogPanelState extends State<LogPanel> {
           Expanded(
             child: Container(
               padding: const EdgeInsets.all(12),
-              color: const Color(0xFF090A0D),
+              color: AppPalette.background,
               child: logs.isEmpty
                   ? const Center(child: Text('Todavía no hay registros.'))
                   : SelectionArea(
@@ -82,7 +83,7 @@ class _LogPanelState extends State<LogPanel> {
                               height: 1.45,
                               color: error
                                   ? Theme.of(context).colorScheme.error
-                                  : const Color(0xFFD8DEE9),
+                                  : AppPalette.text,
                             ),
                           );
                         },

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/app_controller.dart';
+import '../../core/app_theme.dart';
 import '../../models/project_profile.dart';
 
 class ProjectSidebar extends StatelessWidget {
@@ -27,8 +28,8 @@ class ProjectSidebar extends StatelessWidget {
     return Container(
       width: 290,
       decoration: const BoxDecoration(
-        color: Color(0xFF101217),
-        border: Border(right: BorderSide(color: Color(0xFF262A33))),
+        color: AppPalette.surface,
+        border: Border(right: BorderSide(color: AppPalette.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -86,9 +87,9 @@ class ProjectSidebar extends StatelessWidget {
                     color: isSelected
                         ? Theme.of(context).colorScheme.primaryContainer
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(4),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(4),
                       onTap: controller.busy
                           ? null
                           : () {
@@ -143,10 +144,14 @@ class ProjectSidebar extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(12),
-            child: FilledButton.tonalIcon(
+            child: FilledButton.icon(
               onPressed: controller.busy ? null : onAddProject,
-              icon: const Icon(Icons.add),
-              label: const Text('Agregar proyecto'),
+              icon: const Icon(Icons.add, color: Colors.white),
+              label: const Text('Agregar proyecto', style: TextStyle(color: Colors.white)),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppPalette.blue,
+                foregroundColor: Colors.white,
+              ),
             ),
           ),
         ],
@@ -174,10 +179,10 @@ class _NavigationButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         child: ListTile(
           selected: selected,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           leading: Icon(icon),
           title: Text(label),
           onTap: onTap,

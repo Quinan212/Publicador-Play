@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/app_theme.dart';
 import '../../models/project_profile.dart';
 import '../../services/flutter_detector.dart';
 
@@ -132,7 +133,11 @@ class _ProjectDialogState extends State<ProjectDialog> {
                     IconButton.filledTonal(
                       tooltip: 'Elegir carpeta',
                       onPressed: _pickDirectory,
-                      icon: const Icon(Icons.folder_open),
+                      icon: const Icon(Icons.folder_open, color: Colors.white),
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppPalette.blue,
+                        foregroundColor: Colors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -319,9 +324,9 @@ class _FlutterActionButton extends StatelessWidget {
       height: 56, // misma altura que el TextFormField
       child: Material(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
           onTap: onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
